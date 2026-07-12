@@ -8,8 +8,10 @@ interface Props {
 
 const {
   title = "Cogpit — Your agents' control room",
-  description = "Open-source control center for Claude Code. Real-time streaming, token analytics, conversation branching, multi-agent teams, and more.",
+  description = "Open-source control center for Claude Code and OpenAI Codex. Watch, steer, approve, rewind, and understand every agent session from one interface.",
 } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = new URL("/screenshot.png", Astro.site);
 ---
 
 <!doctype html>
@@ -18,6 +20,14 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b12" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/cogpit.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,8 +43,8 @@ const {
           <span class="text-lg font-semibold tracking-display">Cogpit</span>
         </a>
         <div class="hidden items-center gap-7 text-[13px] text-zinc-500 md:flex">
+          <a href="/providers" class="transition-colors hover:text-blue-400">Providers</a>
           <a href="/#features" class="transition-colors hover:text-blue-400">Features</a>
-          <a href="/#demo" class="transition-colors hover:text-blue-400">Demo</a>
           <a href="/teams" class="transition-colors hover:text-blue-400">Teams</a>
           <a href="/branching" class="transition-colors hover:text-blue-400">Branching</a>
           <a href="/network" class="transition-colors hover:text-blue-400">Network</a>
@@ -76,14 +86,14 @@ const {
               <span class="text-base font-semibold tracking-display">Cogpit</span>
             </div>
             <p class="text-sm text-zinc-600 max-w-xs">
-              Open-source control center for Claude Code agent sessions.
+              One open-source control room for Claude Code and OpenAI Codex.
             </p>
           </div>
           <div class="flex flex-wrap gap-x-12 gap-y-6 text-[13px]">
             <div class="flex flex-col gap-2.5">
               <span class="text-zinc-600 font-medium uppercase tracking-wider text-[11px]">Product</span>
               <a href="/#features" class="text-zinc-500 hover:text-blue-400 transition-colors">Features</a>
-              <a href="/#demo" class="text-zinc-500 hover:text-blue-400 transition-colors">Demo</a>
+              <a href="/providers" class="text-zinc-500 hover:text-blue-400 transition-colors">Providers</a>
               <a href="/#get-started" class="text-zinc-500 hover:text-blue-400 transition-colors">Get Started</a>
             </div>
             <div class="flex flex-col gap-2.5">
