@@ -12,13 +12,13 @@ Each entry contains:
 
 ## Audit Entries
 
-### 20260914-pending
+### 20260914-7c66f8d
 - **Date:** 2026-09-14
 - **Change:** Full site refresh for Claude Code, OpenAI Codex, and GitHub Copilot CLI support; removed React mock components and runtime GitHub API calls
 - **Result:** MINIMAL UPDATES COMPLETED
 - **Files Affected:** `README.md` (1 line change)
 - **Details:** Verified all claims in refreshed README against implementation. Removed outdated "September 9" date reference from screenshot description since files are dated Sep 14 and refresh is dated Sep 14. All other documentation claims verified as accurate: build stack, browser scripts (nav/expand/copy), font sourcing, color tokens, brand assets, routing, and API independence. No React islands; Lucide renders at build time; small vanilla JS scripts handle interactivity.
-- **Reference:** `audit-history/audit-20260914-pending.md`
+- **Reference:** `audit-history/audit-20260914-7c66f8d.md`
 
 ### 20260712-site-refresh
 - **Date:** 2026-07-12
