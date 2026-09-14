@@ -1,53 +1,48 @@
 ---
-import { Image, getImage } from "astro:assets";
-import { Globe, ListTodo, Rocket, Maximize2 } from "lucide-react";
+import { Image } from "astro:assets";
+import { Globe, ListTodo, Rocket } from "lucide-react";
 import BrandIcon from "./BrandIcon.astro";
 import browser from "../assets/cogpit-shared-browser.png";
 import github from "../assets/cogpit-github-pull-requests.png";
 import clickup from "../assets/cogpit-clickup-tasks.png";
 import vercel from "../assets/cogpit-vercel-deployments.png";
 
-const views = await Promise.all(
-  [
-    {
-      id: "browser",
-      label: "Browser",
-      icon: Globe,
-      image: browser,
-      caption: "Your agent's conversation and live browser, side by side.",
-      alt: "Cogpit demo session beside a live checkout in the shared Browser panel",
-    },
-    {
-      id: "github",
-      label: "GitHub",
-      icon: null,
-      image: github,
-      caption:
-        "Pull requests, changed files, and reviews beside the conversation.",
-      alt: "Cogpit GitHub panel with a pull request, changed files, review status, and linked session",
-    },
-    {
-      id: "clickup",
-      label: "ClickUp",
-      icon: ListTodo,
-      image: clickup,
-      caption: "Find a task and add its requirements to your agent's prompt.",
-      alt: "Cogpit ClickUp panel with task priorities, due dates, and Add to prompt",
-    },
-    {
-      id: "vercel",
-      label: "Vercel",
-      icon: Rocket,
-      image: vercel,
-      caption:
-        "Check deployments, inspect build logs, and open the right preview.",
-      alt: "Cogpit Vercel panel with production and preview deployments and expanded build logs",
-    },
-  ].map(async (view) => ({
-    ...view,
-    full: await getImage({ src: view.image, format: "webp", quality: 90 }),
-  })),
-);
+const views = [
+  {
+    id: "browser",
+    label: "Browser",
+    icon: Globe,
+    image: browser,
+    caption: "Your agent's conversation and live browser, side by side.",
+    alt: "Cogpit demo session beside a live checkout in the shared Browser panel",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    icon: null,
+    image: github,
+    caption:
+      "Pull requests, changed files, and reviews beside the conversation.",
+    alt: "Cogpit GitHub panel with a pull request, changed files, review status, and linked session",
+  },
+  {
+    id: "clickup",
+    label: "ClickUp",
+    icon: ListTodo,
+    image: clickup,
+    caption: "Find a task and add its requirements to your agent's prompt.",
+    alt: "Cogpit ClickUp panel with task priorities, due dates, and Add to prompt",
+  },
+  {
+    id: "vercel",
+    label: "Vercel",
+    icon: Rocket,
+    image: vercel,
+    caption:
+      "Check deployments, inspect build logs, and open the right preview.",
+    alt: "Cogpit Vercel panel with production and preview deployments and expanded build logs",
+  },
+];
 ---
 
 <div class="workspace" id="workspace">
@@ -80,7 +75,7 @@ const views = await Promise.all(
       ))}
     </div>
   </div>
-  {views.map(({ id, label, image, full, caption, alt }, index) => (
+  {views.map(({ id, image, caption, alt }, index) => (
     <div
       id={`panel-${id}`}
       role="tabpanel"
@@ -88,37 +83,18 @@ const views = await Promise.all(
       hidden={index !== 0}
       tabindex="0"
     >
-      <a
-        href={full.src}
-        class="screenshot-link"
-        data-enlarge
-        data-caption={`Cogpit / ${label}`}
-        aria-label={`Enlarge ${label} screenshot`}
-      >
-        <Image
-          src={image}
-          alt={alt}
-          widths={[640, 1200, 1800, 2400]}
-          sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1264px) calc(100vw - 64px), 1200px"
-          format="webp"
-          quality={85}
-          loading={index === 0 ? "eager" : "lazy"}
-          fetchpriority={index === 0 ? "high" : "auto"}
-        />
-      </a>
-      <div class="workspace-caption">
-        <p>{caption}</p>
-        <a
-          href={full.src}
-          data-enlarge
-          data-caption={`Cogpit / ${label}`}
-          class="text-link"
-          aria-label={`Expand ${label} screenshot`}
-        >
-          <span>Expand screenshot</span>
-          <Maximize2 size={13} aria-hidden="true" />
-        </a>
-      </div>
+      <Image
+        class="workspace-image"
+        src={image}
+        alt={alt}
+        widths={[640, 1200, 1800, 2400]}
+        sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1264px) calc(100vw - 64px), 1200px"
+        format="webp"
+        quality={85}
+        loading={index === 0 ? "eager" : "lazy"}
+        fetchpriority={index === 0 ? "high" : "auto"}
+      />
+      <p class="workspace-caption">{caption}</p>
     </div>
   ))}
 </div>

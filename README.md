@@ -2,7 +2,7 @@
 
 Landing site for [Cogpit](https://github.com/gentritbiba/cogpit), the open-source workspace for Claude Code, OpenAI Codex, and GitHub Copilot CLI.
 
-Built with Astro and Tailwind CSS. Lucide React icons render at build time. Small browser scripts handle screenshot tabs, image expansion, mobile navigation, and command copying; no React islands hydrate on the page.
+Built with Astro and Tailwind CSS. Lucide React icons render at build time. Small browser scripts handle screenshot tabs, mobile navigation, and command copying; no React islands hydrate on the page.
 
 ## Development
 
