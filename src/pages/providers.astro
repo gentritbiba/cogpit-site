@@ -1,107 +1,129 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import HeroSection from "../components/HeroSection.astro";
-import ProviderConsole from "../components/ProviderConsole";
-
-const sharedCapabilities = [
-  ["Start and resume", "Create new work or return to sessions already on disk."],
-  ["Stream the full turn", "Reasoning, assistant text, tool calls, results, edits, and sub-agent activity."],
-  ["Steer and interrupt", "Add direction to active work or stop the current turn without killing the session."],
-  ["Approve safely", "Review provider-native command, file, network, and tool requests in context."],
-  ["Tune per session", "Use the models, reasoning levels, speed tiers, and permission modes the runtime advertises."],
-  ["Restore context", "Reopen history with its timeline, usage, file changes, and agent relationships intact."],
+import BrandIcon from "../components/BrandIcon.astro";
+import DetailLayout from "../layouts/DetailLayout.astro";
+const docs =
+  "https://github.com/gentritbiba/cogpit/blob/master/docs/usage.md#agent-support";
+const capabilities = [
+  ["Start and resume", "Yes", "Yes", "Yes"],
+  ["Model selection", "Yes", "Yes", "Yes"],
+  ["Approvals and questions", "Yes", "Yes", "Yes"],
+  [
+    "Branch and rewind",
+    "Cogpit history controls",
+    "Cogpit history controls",
+    "Native fork and rewind",
+  ],
+  ["Redo", "Yes", "Yes", "No"],
+  ["Goals", "Native goal lifecycle", "Optional token budgets", "No"],
+  ["Guest session sharing", "Yes", "No", "No"],
+  ["MCP server selector", "Yes", "No", "No"],
 ];
 ---
 
-<BaseLayout
-  title="Claude Code + OpenAI Codex — Cogpit"
-  description="Cogpit is one native control room for Claude Code and OpenAI Codex sessions, with live steering, approvals, goals, usage, checkpoints, and sub-agent visibility."
+<DetailLayout
+  title="Claude Code, Codex & Copilot CLI"
+  eyebrow="Agent support"
+  heading="Three agents. One familiar workspace."
+  description="Use Claude Code, OpenAI Codex, and GitHub Copilot CLI in Cogpit. Start with your existing CLI login and session history. Each agent keeps the controls it supports."
+  docs={docs}
 >
-  <HeroSection backLink>
-    <div class="flex flex-wrap gap-2 mb-5">
-      <span class="tag border border-orange-500/15 bg-orange-500/5 text-orange-300/70">Claude Code</span>
-      <span class="tag border border-emerald-500/15 bg-emerald-500/5 text-emerald-300/70">OpenAI Codex</span>
-    </div>
-    <h1 class="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">One control room.<br /><span class="text-blue-400">Two native runtimes.</span></h1>
-    <p class="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">
-      Cogpit does not flatten Claude Code and Codex into a lowest-common-denominator chat box. It gives both providers a consistent operator experience while preserving the controls each runtime does best.
-    </p>
-  </HeroSection>
-
-  <section class="border-t border-zinc-800/50">
-    <div class="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-      <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span class="tag mb-3 border border-blue-500/10 bg-blue-500/5 text-blue-400/70">Interactive</span>
-          <h2 class="text-2xl font-bold tracking-display">Switch providers. Keep your bearings.</h2>
-        </div>
-        <p class="max-w-sm text-sm leading-relaxed text-zinc-500">Choose a provider below to inspect the native control surface Cogpit connects to.</p>
+  <div class="providers-grid">
+    <article class="provider-card">
+      <div class="provider-title">
+        <BrandIcon name="anthropic" />
+        <h3>Claude Code</h3>
       </div>
-      <ProviderConsole client:load />
-    </div>
-  </section>
-
-  <section class="section-divide">
-    <div class="mx-auto max-w-5xl px-6 py-20">
-      <div class="mx-auto mb-12 max-w-2xl text-center">
-        <h2 class="text-3xl font-bold tracking-display">A shared operator language</h2>
-        <p class="mt-4 text-sm leading-relaxed text-zinc-500">The interface stays familiar even when the provider underneath changes.</p>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sharedCapabilities.map(([title, body], index) => (
-          <div class="instrument-card rounded-xl p-5">
-            <div class="mb-4 flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/10 bg-blue-500/10 font-mono text-xs text-blue-400">
-              {String(index + 1).padStart(2, "0")}
-            </div>
-            <h3 class="text-sm font-semibold">{title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-zinc-600">{body}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-divide">
-    <div class="mx-auto grid max-w-5xl gap-5 px-6 py-20 lg:grid-cols-2">
-      <article class="relative overflow-hidden rounded-2xl border border-orange-500/15 bg-orange-500/[0.035] p-7">
-        <div class="absolute right-0 top-0 h-40 w-40 rounded-full bg-orange-500/5 blur-3xl"></div>
-        <span class="tag mb-5 border border-orange-500/15 bg-orange-500/5 text-orange-300/70">Claude-native</span>
-        <h2 class="text-2xl font-bold tracking-display">Claude Code instruments</h2>
-        <p class="mt-3 text-sm leading-relaxed text-zinc-500">Cogpit connects through the Claude Agent SDK for active work and reads Claude's session history for durable restoration.</p>
-        <ul class="mt-6 space-y-3 text-sm text-zinc-400">
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400"></span><span>Live model, reasoning effort, Fast mode, permissions, and MCP updates.</span></li>
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400"></span><span>Native goals, structured task ownership, dependencies, and evaluator feedback.</span></li>
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400"></span><span>Checkpoint-based file rewind and background-agent task controls.</span></li>
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400"></span><span>Account plan and usage windows surfaced alongside session token data.</span></li>
-        </ul>
-      </article>
-
-      <article class="relative overflow-hidden rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.035] p-7">
-        <div class="absolute right-0 top-0 h-40 w-40 rounded-full bg-emerald-500/5 blur-3xl"></div>
-        <span class="tag mb-5 border border-emerald-500/15 bg-emerald-500/5 text-emerald-300/70">Codex-native</span>
-        <h2 class="text-2xl font-bold tracking-display">OpenAI Codex instruments</h2>
-        <p class="mt-3 text-sm leading-relaxed text-zinc-500">Cogpit uses Codex's persistent app server for threads, turns, steering, approvals, and capability discovery.</p>
-        <ul class="mt-6 space-y-3 text-sm text-zinc-400">
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Installed-runtime model discovery with supported reasoning, image, personality, and speed controls.</span></li>
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Native turn steering, interruption, nested approvals, and visible model fallback reporting.</span></li>
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Long-running goals with optional token budgets and explicit lifecycle controls.</span></li>
-          <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Reusable workflows, skills, slash commands, worktrees, and sub-agent timelines.</span></li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="section-divide">
-    <div class="mx-auto max-w-4xl px-6 py-20 text-center">
-      <span class="tag mb-4 border border-violet-500/15 bg-violet-500/5 text-violet-300/70">Future-proof by design</span>
-      <h2 class="text-3xl font-bold tracking-display">The UI follows capabilities, not hard-coded model names.</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500">
-        Cogpit asks your installed CLI what it supports. Controls appear only when the selected model and account advertise them, so new reasoning levels, image support, and speed tiers can arrive without turning the interface into a compatibility minefield.
+      <p>
+        Start and resume chats, choose models, answer approvals, inspect
+        subagents, and set goals. Undo and redo edits, select MCP servers, or
+        share a live session with a guest.
       </p>
-      <a href="/#get-started" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-blue-400 hover:shadow-[0_0_30px_rgba(59,130,246,0.25)]">
-        Get Cogpit
-        <span aria-hidden="true">→</span>
-      </a>
+      <p class="provider-footnote">Claude Code authentication</p>
+    </article>
+    <article class="provider-card">
+      <div class="provider-title">
+        <BrandIcon name="openai" />
+        <h3>OpenAI Codex</h3>
+      </div>
+      <p>
+        Start and resume threads, choose reasoning effort, steer active turns,
+        and answer native approvals. Inspect subagent activity and track goals
+        with optional token budgets.
+      </p>
+      <p class="provider-footnote">Codex authentication</p>
+    </article>
+    <article class="provider-card">
+      <div class="provider-title">
+        <BrandIcon name="copilot" />
+        <h3>GitHub Copilot CLI</h3>
+      </div>
+      <p>
+        Discover existing sessions, start new chats, choose models, and answer
+        approvals. Use native fork and rewind, including optional file
+        restoration.
+      </p>
+      <p class="provider-footnote">Copilot CLI authentication</p>
+    </article>
+  </div>
+  <section class="section">
+    <h2>What's available with each agent</h2>
+    <p class="section-intro">
+      Model choices come from your installed CLIs. Reasoning effort, image
+      input, and speed controls appear when the selected provider and model
+      support them.
+    </p>
+    <div
+      class="table-scroll"
+      role="region"
+      aria-label="Agent capability comparison"
+      tabindex="0"
+    >
+      <table class="support-table">
+        <thead>
+          <tr>
+            <th scope="col">Control</th>
+            <th scope="col">Claude Code</th>
+            <th scope="col">OpenAI Codex</th>
+            <th scope="col">Copilot CLI</th>
+          </tr>
+        </thead>
+        <tbody>
+          {capabilities.map(([control, ...values]) => (
+            <tr>
+              <th scope="row">{control}</th>
+              {values.map((value) => (
+                <td>{value}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="detail-callout">
+      Copilot support is for GitHub Copilot CLI. Cogpit does not import VS Code
+      Copilot Chat history or expose Copilot goals, workflows, or MCP editing.
+      You can browse its instructions, settings, and skills in the configuration
+      editor.
+    </p>
+  </section>
+  <section class="section">
+    <h2>Continue the work you already started.</h2>
+    <div class="detail-grid">
+      <article class="detail-card">
+        <h3>Existing sessions included</h3>
+        <p>
+          Cogpit reads your local CLI history. Find a session by project,
+          prompt, branch, or pull request, then continue it in the workspace.
+        </p>
+      </article>
+      <article class="detail-card">
+        <h3>Your provider account</h3>
+        <p>
+          No separate Cogpit account or API key. Your CLI handles authentication
+          and model access. The provider's subscription, charges, and usage
+          limits still apply.
+        </p>
+      </article>
     </div>
   </section>
-</BaseLayout>
+</DetailLayout>

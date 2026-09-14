@@ -1,0 +1,37 @@
+---
+import { Copy } from "lucide-react";
+---
+
+<div class="code-block">
+  <code>bunx cogpit@latest</code>
+  <button
+    class="copy-button"
+    data-copy="bunx cogpit@latest"
+    aria-label="Copy launch command"
+  >
+    <Copy size={15} aria-hidden="true" />
+  </button>
+</div>
+<span class="copy-status" role="status"></span>
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy]")
+    .forEach((button) => {
+      const status = button.closest(".code-block")?.nextElementSibling;
+      if (!status) return;
+      let timer: number;
+      button.addEventListener("click", async () => {
+        let message: string;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy || "");
+          message = "Command copied.";
+        } catch {
+          message = "Select the command to copy it manually.";
+        }
+        status.textContent = "";
+        status.textContent = message;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (status.textContent = ""), 2500);
+      });
+    });
+</script>

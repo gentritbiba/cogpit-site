@@ -1,0 +1,42 @@
+---
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import BaseLayout from "./BaseLayout.astro";
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  docs: string;
+}
+const { title, description, eyebrow, heading, docs } = Astro.props;
+---
+
+<BaseLayout title={`${title} | Cogpit`} description={description}>
+  <div class="container">
+    <section class="detail-hero">
+      <a href="/" class="back-link">
+        <ArrowLeft size={13} aria-hidden="true" />
+        Back to the workspace
+      </a>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{heading}</h1>
+      <p class="detail-description">{description}</p>
+    </section>
+    <div class="detail-content">
+      <slot />
+      <div class="detail-cta">
+        <p>Keep your next session in view.</p>
+        <div class="detail-cta-actions">
+          <a href={docs} class="button">
+            Read the docs
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a href="/#get-started" class="button button-primary">
+            Get Cogpit
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

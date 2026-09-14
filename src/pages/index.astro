@@ -1,186 +1,414 @@
 ---
+import { Image, getImage } from "astro:assets";
+import {
+  Activity,
+  ArrowUpRight,
+  Download,
+  FileDiff,
+  GitBranch,
+  GitPullRequest,
+  Globe,
+  HardDrive,
+  History,
+  ListTodo,
+  Monitor,
+  Plus,
+  Rocket,
+  Smartphone,
+  Terminal,
+  Workflow,
+} from "lucide-react";
+import github from "../assets/cogpit-github-pull-requests.png";
+import BrandIcon from "../components/BrandIcon.astro";
+import CogBackground from "../components/CogBackground.astro";
+import InstallCommand from "../components/InstallCommand.astro";
+import WorkspacePreview from "../components/WorkspacePreview.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HeroSection from "../components/HeroSection.astro";
-import MockConversationTimeline from "../components/MockConversationTimeline";
-import CopyButton from "../components/CopyButton";
-import HeroScreenshot from "../components/HeroScreenshot";
-import VersionTag from "../components/VersionTag";
 
+const repo = "https://github.com/gentritbiba/cogpit";
+const fullGithub = await getImage({ src: github, format: "webp", quality: 90 });
 const features = [
-  ["Live control", "Stream, steer, interrupt, and resume active agent work."],
-  ["Native approvals", "Review command, file, network, and tool requests in context."],
-  ["Goals & tasks", "Track durable objectives, budgets, owners, and dependencies."],
-  ["Usage clarity", "See tokens, cache behavior, context, limits, and published costs."],
-  ["File intelligence", "Inspect per-edit and net diffs, then rewind when needed."],
-  ["Sub-agents", "Follow agent lifecycle, messages, results, and background work."],
-  ["Worktrees", "Connect sessions to branches, PRs, and parallel workspaces."],
-  ["MCP & config", "Control servers, skills, commands, workflows, and project rules."],
+  {
+    icon: Activity,
+    title: "Follow the work as it happens",
+    body: "Watch live conversations and tool calls. Expand a command for its output or an edit for its diff.",
+  },
+  {
+    icon: FileDiff,
+    title: "Review what actually changed",
+    body: "Inspect changes by turn or review the session's combined diff. Open a file in the built-in editor.",
+  },
+  {
+    icon: History,
+    title: "Pick up where you left off",
+    body: "Find sessions by project, prompt, branch, or pull request. See what is running and what needs an answer.",
+  },
+  {
+    icon: Globe,
+    title: "Use the browser together",
+    body: "Watch the agent's browser, check a page, or take over a login. Shared and named browsers keep their logins.",
+  },
+  {
+    icon: GitBranch,
+    title: "Try another direction",
+    body: "Return to an earlier turn and take a different approach. History and file restoration follow each CLI's controls.",
+    href: "/branching",
+    link: "Branch & rewind",
+  },
+  {
+    icon: Workflow,
+    title: "Follow the subagents, too",
+    body: "Inspect recorded agent activity, tasks, and results alongside the parent conversation, where the provider exposes them.",
+    href: "/teams",
+    link: "Explore subagents",
+  },
 ];
-
-const deepDives = [
-  ["Agent teams", "Members, tasks, dependencies, and live coordination.", "/teams", "emerald"],
-  ["Branching", "Rewind decisions and explore a different path.", "/branching", "purple"],
-  ["Network access", "Operate from another device on your LAN.", "/network", "cyan"],
+const agents = [
+  {
+    brand: "anthropic" as const,
+    title: "Claude Code",
+    points: [
+      "Start and resume sessions",
+      "Answer approvals and set goals",
+      "Inspect subagents as they run",
+      "Undo edits or share a live session with a guest",
+    ],
+  },
+  {
+    brand: "openai" as const,
+    title: "OpenAI Codex",
+    points: [
+      "Start and resume threads",
+      "Choose reasoning effort and steer active turns",
+      "Answer native approvals",
+      "Track goals with token budgets",
+    ],
+  },
+  {
+    brand: "copilot" as const,
+    title: "GitHub Copilot CLI",
+    points: [
+      "Bring existing sessions into view",
+      "Start new chats and choose models",
+      "Fork and rewind natively",
+      "Restore files along with a rewind",
+    ],
+  },
+];
+const steps = [
+  {
+    icon: ListTodo,
+    title: "Start with the task",
+    body: "Find a ClickUp task by status or due date and add its requirements to your prompt.",
+  },
+  {
+    icon: GitPullRequest,
+    title: "Follow the pull request",
+    body: "Check reviews, changed files, and Actions runs. Jump back to the session linked to a PR.",
+  },
+  {
+    icon: Rocket,
+    title: "Check the actual result",
+    body: "Find the Vercel preview, inspect build logs, and open the page in the shared Browser panel.",
+  },
+];
+const questions = [
+  {
+    question: "Do I need another account or subscription?",
+    answer:
+      "No Cogpit account, API key, or paid plan. Install and sign in to Claude Code, Codex, or GitHub Copilot CLI, then open Cogpit. Your agent provider's subscription, charges, and usage limits still apply.",
+  },
+  {
+    question: "Where does my session history go?",
+    answer:
+      "Cogpit reads the CLI history on your machine. It does not upload that history to a Cogpit cloud service. Your agent CLI still talks to its model provider, and optional integrations or remote access use the services you configure.",
+  },
+  {
+    question: "Can I use more than one agent?",
+    answer:
+      "Yes. Claude Code, OpenAI Codex, and GitHub Copilot CLI sessions live in the same workspace, grouped by project. Each session uses its selected CLI and the controls that CLI supports.",
+  },
+  {
+    question: "Does it work with VS Code Copilot Chat?",
+    answer:
+      "Cogpit supports GitHub Copilot CLI sessions. It does not import VS Code Copilot Chat history. Install and authenticate Copilot CLI before starting a Copilot session.",
+  },
+  {
+    question: "Can I connect from my phone?",
+    answer:
+      "Yes. Enable Network Access in the desktop app or run a headless Cogpit server, then connect through your phone's browser. Remote browser access requires HTTPS and authentication. The device switcher lets you move between registered machines.",
+  },
+  {
+    question: "Can I see usage and costs?",
+    answer:
+      "Cogpit shows available token usage, context, and account limits. Cost estimates use published model prices when the provider exposes enough data. They are estimates, not a billing statement.",
+  },
 ];
 ---
 
 <BaseLayout>
-  <HeroSection>
-    <div class="grid items-center gap-12 lg:grid-cols-[0.82fr_1.5fr] lg:gap-12 lg:text-left">
-      <div>
-        <div class="fade-up">
-          <div class="readout mb-8 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/5 px-3.5 py-1.5 text-[12px] font-medium text-blue-400/80">
-            <span class="pulse-live h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-            <VersionTag client:load suffix="— Claude Code + OpenAI Codex" />
+  <CogBackground />
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <a href={repo} class="hero-link">
+        <BrandIcon name="github" size={13} />
+        Free and open source
+      </a>
+      <h1 id="hero-title">
+        Your coding agents.
+        <br />
+        One workspace.
+      </h1>
+      <p class="hero-description">
+        Run sessions, review code changes, and use the browser alongside your
+        agents. Keep the conversation and the work in the same window.
+      </p>
+      <div class="hero-actions">
+        <a href="#get-started" class="button button-primary">
+          <Download size={15} aria-hidden="true" />
+          Download Cogpit
+        </a>
+        <a href="#workspace" class="button">Explore the workspace</a>
+      </div>
+      <p class="hero-note">
+        macOS, Windows, and Linux. Uses the CLI login you already have.
+      </p>
+    </div>
+    <div class="agent-strip" aria-label="Supported agents">
+      <span>
+        <BrandIcon name="anthropic" />
+        Claude Code
+      </span>
+      <span>
+        <BrandIcon name="openai" />
+        OpenAI Codex
+      </span>
+      <span>
+        <BrandIcon name="copilot" />
+        GitHub Copilot CLI
+      </span>
+    </div>
+    <WorkspacePreview />
+  </section>
+
+  <section id="features" class="section container">
+    <div class="section-heading">
+      <h2>
+        Less hunting.
+        <br />
+        More building.
+      </h2>
+      <p class="section-intro">
+        The conversation is only part of the job. Keep the files, tools,
+        browser, and next decision right beside it.
+      </p>
+    </div>
+    <div class="feature-grid">
+      {features.map(({ icon: Icon, title, body, href, link }) => (
+        <article class="feature-card">
+          <h3>
+            <Icon aria-hidden="true" />
+            {title}
+          </h3>
+          <p>{body}</p>
+          {href && (
+            <a href={href} class="text-link">
+              {link}
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="agents" class="section container">
+    <div class="section-heading">
+      <h2>
+        Bring the agents
+        <br />
+        you already use.
+      </h2>
+      <a href="/providers" class="text-link">Compare agent support</a>
+    </div>
+    <div class="providers-grid">
+      {agents.map(({ brand, title, points }) => (
+        <article class="provider-card">
+          <div class="provider-title">
+            <BrandIcon name={brand} />
+            <h3>{title}</h3>
           </div>
-        </div>
-        <h1 class="fade-up text-5xl font-bold leading-[0.9] tracking-tight sm:text-7xl lg:text-6xl xl:text-7xl" style="animation-delay: 80ms;">
-          Your agents'<br /><span class="text-blue-400">control room</span>
-        </h1>
-        <p class="fade-up mt-6 max-w-2xl text-lg leading-relaxed text-zinc-500 sm:text-xl lg:text-lg xl:text-xl" style="animation-delay: 160ms;">
-          Watch every tool call. Steer active work. Approve the risky parts. One open-source workspace for Claude Code and Codex.
+          <ul class="provider-list">
+            {points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p class="section-footnote">
+      Models and controls come from the CLI you installed. Switch agents
+      without losing what each one can do.
+    </p>
+  </section>
+
+  <section id="integrations" class="section container">
+    <div class="workflow-grid">
+      <div class="workflow-copy">
+        <h2>
+          The rest of the work
+          <br />
+          belongs here, too.
+        </h2>
+        <p class="section-intro">
+          Connect GitHub, ClickUp, and Vercel. The task, the pull request, and
+          the preview sit beside the session that produced them.
         </p>
-        <div class="fade-up mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start" style="animation-delay: 240ms;">
-          <a href="#get-started" class="group inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-blue-400 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]">
-            Download Cogpit
-          </a>
-          <a href="https://github.com/gentritbiba/cogpit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-300 transition-all hover:border-white/[0.12] hover:bg-white/[0.06]">
-            View source
-          </a>
-        </div>
-      </div>
-      <div class="fade-up lg:mr-[calc(-50vw+50%)] xl:mr-[calc(-50vw+50%+2rem)]" style="animation-delay: 320ms;">
-        <HeroScreenshot client:load />
-      </div>
-    </div>
-  </HeroSection>
-
-  <section class="section-divide">
-    <div class="mx-auto max-w-7xl px-6 py-20 sm:py-24">
-      <div class="mx-auto mb-12 max-w-xl text-center">
-        <h2 class="text-3xl font-bold tracking-display sm:text-4xl">See. Understand. Control.</h2>
-        <p class="mt-3 text-sm text-zinc-500">The instruments missing from a terminal-only workflow.</p>
-      </div>
-      <div class="grid gap-5 md:grid-cols-3">
-        <div class="instrument-card rounded-2xl p-7">
-          <div class="mb-5 h-1 w-10 rounded-full bg-cyan-400/70"></div>
-          <h3 class="text-lg font-semibold tracking-display">Observe</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-500">Live turns, tools, diffs, approvals, reasoning, and sub-agents.</p>
-        </div>
-        <div class="instrument-card rounded-2xl p-7">
-          <div class="mb-5 h-1 w-10 rounded-full bg-blue-400/70"></div>
-          <h3 class="text-lg font-semibold tracking-display">Understand</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-500">Usage, limits, context, file impact, and agent progress.</p>
-        </div>
-        <div class="instrument-card rounded-2xl p-7">
-          <div class="mb-5 h-1 w-10 rounded-full bg-emerald-400/70"></div>
-          <h3 class="text-lg font-semibold tracking-display">Control</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-500">Steer, interrupt, approve, rewind, branch, and resume.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-divide">
-    <div class="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <span class="tag mb-3 border border-violet-500/10 bg-violet-500/5 text-violet-400/70">Multi-provider</span>
-          <h2 class="text-3xl font-bold tracking-display">Native where it matters</h2>
-        </div>
-        <a href="/providers" class="text-sm text-blue-400/70 transition-colors hover:text-blue-400">Explore provider support →</a>
-      </div>
-      <div class="grid gap-4 md:grid-cols-2">
-        <a href="/providers" class="group rounded-2xl border border-orange-500/15 bg-orange-500/[0.03] p-6 transition-all hover:border-orange-500/30">
-          <div class="mb-5 flex items-center justify-between">
-            <span class="tag border border-orange-500/15 bg-orange-500/5 text-orange-300/70">Claude Code</span>
-            <span class="readout text-[10px] text-emerald-400/60">● SDK LIVE</span>
-          </div>
-          <h3 class="text-lg font-semibold">Agent SDK control</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-500">Live settings, goals, tasks, checkpoints, usage, and background-agent controls.</p>
-        </a>
-        <a href="/providers" class="group rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.03] p-6 transition-all hover:border-emerald-500/30">
-          <div class="mb-5 flex items-center justify-between">
-            <span class="tag border border-emerald-500/15 bg-emerald-500/5 text-emerald-300/70">OpenAI Codex</span>
-            <span class="readout text-[10px] text-emerald-400/60">● APP SERVER LIVE</span>
-          </div>
-          <h3 class="text-lg font-semibold">Persistent thread control</h3>
-          <p class="mt-2 text-sm leading-relaxed text-zinc-500">Native turns, steering, approvals, goals, models, reasoning, and speed tiers.</p>
+        <ol class="workflow-steps">
+          {steps.map(({ icon: Icon, title, body }) => (
+            <li>
+              <span class="step-icon">
+                <Icon aria-hidden="true" />
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <a href={`${repo}/blob/master/docs/plugins.md`} class="text-link">
+          Set up integrations
+          <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       </div>
+      <figure class="workflow-image">
+        <a
+          href={fullGithub.src}
+          class="screenshot-link"
+          data-enlarge
+          data-caption="Cogpit / GitHub pull requests"
+          aria-label="Enlarge GitHub integration screenshot"
+        >
+          <Image
+            src={github}
+            alt="A demo GitHub pull request with changed files, a review, and a linked Cogpit session"
+            widths={[640, 1200, 1800]}
+            sizes="(max-width: 760px) calc(100vw - 40px), 650px"
+            format="webp"
+            quality={85}
+            loading="lazy"
+          />
+        </a>
+        <figcaption>
+          Pull request context, right beside the session that worked on it.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="demo" class="section-divide">
-    <div class="mx-auto max-w-4xl px-6 py-20 sm:py-24">
-      <div class="mb-10 text-center">
-        <span class="tag mb-4 border border-cyan-500/10 bg-cyan-500/5 text-cyan-400/70">Interactive</span>
-        <h2 class="text-3xl font-bold tracking-display sm:text-4xl">The whole turn, in context</h2>
-        <p class="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-zinc-500">Expand the timeline to inspect reasoning, tool calls, results, and edits.</p>
-      </div>
-      <div class="glow-blue relative max-h-[900px] overflow-hidden rounded-2xl border border-white/[0.06] bg-card/50 p-4 sm:max-h-none sm:p-6">
-        <MockConversationTimeline client:visible />
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0b0b12] to-transparent sm:hidden"></div>
-      </div>
+  <section class="section container">
+    <div class="section-heading">
+      <h2>
+        Local by default.
+        <br />
+        Reachable when you need it.
+      </h2>
+      <p class="section-intro">
+        Run Cogpit as a desktop app or a local web app. Connect another machine
+        when your work needs to travel.
+      </p>
+    </div>
+    <div class="feature-grid feature-grid-pair">
+      <article class="feature-card">
+        <h3>
+          <HardDrive aria-hidden="true" />
+          Your history stays with you
+        </h3>
+        <p>
+          Cogpit reads sessions from your local CLI directories. No Cogpit cloud
+          account, no history upload. Your agents keep using their own model
+          providers.
+        </p>
+      </article>
+      <article class="feature-card">
+        <h3>
+          <Smartphone aria-hidden="true" />
+          Answer from another device
+        </h3>
+        <p>
+          Connect through your phone's browser or switch between registered
+          machines. Remote access uses HTTPS and authentication.
+        </p>
+        <a href="/network" class="text-link">Remote access & self-hosting</a>
+      </article>
     </div>
   </section>
 
-  <section id="features" class="section-divide">
-    <div class="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-      <div class="mb-12 text-center">
-        <h2 class="text-3xl font-bold tracking-display sm:text-4xl">Built for agent-scale work</h2>
-      </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map(([title, body], index) => (
-          <div class="instrument-card rounded-xl p-5">
-            <span class="readout text-[10px] text-blue-400/50">{String(index + 1).padStart(2, "0")}</span>
-            <h3 class="mt-3 text-sm font-semibold">{title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-zinc-600">{body}</p>
-          </div>
+  <section id="get-started" class="section container">
+    <div class="download-heading">
+      <h2>Bring your next session into Cogpit.</h2>
+      <p>
+        Sign in to Claude Code, Codex, or Copilot CLI as usual. Cogpit picks up
+        your sessions from there.
+      </p>
+    </div>
+    <div class="download-grid">
+      <article class="download-card">
+        <h3>
+          <Monitor aria-hidden="true" />
+          Download the desktop app
+        </h3>
+        <p>
+          Installers for macOS, Windows, and Linux. Free, with the full
+          workspace included.
+        </p>
+        <a href={`${repo}/releases/latest`} class="button button-primary">
+          Get the latest release
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <p class="small-note">
+          Builds for Apple Silicon and Intel Macs, Windows x64, and Linux as
+          AppImage or pacman.
+        </p>
+        <p class="small-note">
+          Windows builds are unsigned and have had less testing. SmartScreen may
+          show an unknown-publisher prompt.
+        </p>
+      </article>
+      <article class="download-card">
+        <h3>
+          <Terminal aria-hidden="true" />
+          Open it in your browser
+        </h3>
+        <p>
+          One command starts a local server and opens Cogpit in your browser.
+        </p>
+        <InstallCommand />
+        <p class="small-note">
+          Requires Bun and Node.js 20.11 or newer. Press Ctrl+C to stop the
+          server.
+        </p>
+        <a href={`${repo}/blob/master/docs/self-hosting.md`} class="text-link">
+          Launcher & self-hosting guide
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="faq-layout">
+      <h2>Common questions.</h2>
+      <div class="faq-list">
+        {questions.map(({ question, answer }) => (
+          <details>
+            <summary>
+              {question}
+              <Plus aria-hidden="true" />
+            </summary>
+            <p>{answer}</p>
+          </details>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-divide">
-    <div class="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-      <div class="mb-10 text-center">
-        <h2 class="text-3xl font-bold tracking-display">Go deeper</h2>
-      </div>
-      <div class="grid gap-4 md:grid-cols-3">
-        {deepDives.map(([title, body, href, color]) => (
-          <a href={href} class="instrument-card group rounded-2xl p-6">
-            <div class={`mb-5 h-1 w-8 rounded-full ${color === "emerald" ? "bg-emerald-400/70" : color === "purple" ? "bg-purple-400/70" : "bg-cyan-400/70"}`}></div>
-            <h3 class="text-base font-semibold">{title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-zinc-600">{body}</p>
-            <span class="mt-5 inline-flex text-xs text-blue-400/60 transition-colors group-hover:text-blue-400">Explore →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="get-started" class="section-divide">
-    <div class="mx-auto max-w-4xl px-6 py-20 sm:py-24">
-      <div class="mb-10 text-center">
-        <h2 class="text-3xl font-bold tracking-display sm:text-4xl">Bring your agents into view</h2>
-        <p class="mt-3 text-sm text-zinc-500">Use Claude Code, Codex, or both. Cogpit uses your existing CLI login.</p>
-      </div>
-      <div class="grid gap-4 md:grid-cols-2">
-        <a href="https://github.com/gentritbiba/cogpit/releases" target="_blank" rel="noopener noreferrer" class="instrument-card min-w-0 rounded-2xl p-7">
-          <span class="tag mb-5 border border-blue-500/10 bg-blue-500/5 text-blue-400/70">Recommended</span>
-          <h3 class="text-xl font-semibold tracking-display">Download the app</h3>
-          <p class="mt-2 text-sm text-zinc-500">macOS and Linux packages from GitHub Releases.</p>
-          <span class="mt-6 inline-flex text-sm text-blue-400">View releases →</span>
-        </a>
-        <div class="instrument-card min-w-0 rounded-2xl p-7">
-          <span class="tag mb-5 border border-emerald-500/10 bg-emerald-500/5 text-emerald-400/70">From source</span>
-          <h3 class="text-xl font-semibold tracking-display">Run it locally</h3>
-          <div class="relative mt-4 break-all rounded-xl border border-white/[0.06] bg-[#08080e] p-4 pr-12 font-mono text-[11px] leading-relaxed text-zinc-400">
-            git clone https://github.com/gentritbiba/cogpit<br />cd cogpit && bun install<br />bun run dev
-            <CopyButton client:load text={"git clone https://github.com/gentritbiba/cogpit\ncd cogpit && bun install\nbun run dev"} />
-          </div>
-        </div>
       </div>
     </div>
   </section>

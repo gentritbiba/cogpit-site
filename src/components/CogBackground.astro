@@ -1,0 +1,296 @@
+---
+interface Gear {
+  x: number;
+  y: number;
+  teeth: number;
+  phase: number;
+  seconds: number;
+  direction: number;
+}
+
+const moduleSize = 8.5;
+function pitch(teeth: number): number {
+  return (moduleSize * teeth) / 2;
+}
+const main: Gear = {
+  x: 140,
+  y: 270,
+  teeth: 24,
+  phase: 0,
+  seconds: 72,
+  direction: 1,
+};
+
+function mesh(parent: Gear, teeth: number, angle: number): Gear {
+  const distance = pitch(parent.teeth) + pitch(teeth);
+  const contact = (angle * 180) / Math.PI;
+  const step = 360 / teeth;
+  // Equal pitch and opposite angular velocities keep the teeth meshed throughout a turn.
+  const phase =
+    contact +
+    180 -
+    step * (0.5 - (contact - parent.phase) / (360 / parent.teeth));
+  return {
+    x: parent.x + Math.cos(angle) * distance,
+    y: parent.y + Math.sin(angle) * distance,
+    teeth,
+    phase: ((phase % step) + step) % step,
+    seconds: (parent.seconds * teeth) / parent.teeth,
+    direction: -parent.direction,
+  };
+}
+
+function gearPath(teeth: number): string {
+  const outer = pitch(teeth) + moduleSize * 0.9;
+  const inner = pitch(teeth) - moduleSize * 1.1;
+  const step = (Math.PI * 2) / teeth;
+  const tip = (moduleSize * 0.5) / outer;
+  const valley = (moduleSize * 0.7) / inner;
+  const point = (radius: number, angle: number) =>
+    `${(Math.cos(angle) * radius).toFixed(2)},${(Math.sin(angle) * radius).toFixed(2)}`;
+  let path = "";
+  for (let i = 0; i < teeth; i++) {
+    const angle = i * step;
+    const left = angle - step / 2 + valley;
+    const right = angle + step / 2 - valley;
+    const next = angle + step / 2 + valley;
+    const low = inner + (outer - inner) * 0.55;
+    const high = outer - (outer - inner) * 0.1;
+    if (!i) path = `M${point(inner, left)}`;
+    path += `C${point(low, left)} ${point(high, angle - tip)} ${point(outer, angle - tip)}`;
+    path += `Q${point(outer + 1, angle)} ${point(outer, angle + tip)}`;
+    path += `C${point(high, angle + tip)} ${point(low, right)} ${point(inner, right)}`;
+    path += `Q${point(inner - 3, angle + step / 2)} ${point(inner, next)}`;
+  }
+  return path + "Z";
+}
+
+const lower = mesh(main, 14, 0.62);
+const gears = [main, mesh(main, 12, -0.98), lower, mesh(lower, 9, 1.46)];
+---
+
+<div class="cog-background" aria-hidden="true" data-cog-background>
+  {["left", "right"].map((side) => (
+    <svg
+      class={`gear-train gear-train-${side}`}
+      viewBox="0 0 450 540"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {gears.map((gear) => {
+        const radius = pitch(gear.teeth);
+        const spokes = gear.teeth >= 20 ? 6 : 3;
+        const spokeInner = radius * 0.34;
+        const spokeOuter = radius * 0.64;
+        return (
+          <g
+            class="cog-spin"
+            style={`transform-origin:${gear.x}px ${gear.y}px;--cog-duration:${gear.seconds}s;--cog-direction:${gear.direction === 1 ? "normal" : "reverse"}`}
+          >
+            <g
+              transform={`translate(${gear.x} ${gear.y}) rotate(${gear.phase})`}
+            >
+              <path d={gearPath(gear.teeth)} class="gear-outline" />
+              <circle r={radius * 0.73} class="gear-ring" />
+              <circle r={radius * 0.26} class="gear-hub" />
+              <circle r="3" class="gear-pin" />
+              {Array.from({ length: spokes }, (_, index) => {
+                const angle = (index * Math.PI * 2) / spokes;
+                return (
+                  <line
+                    x1={Math.cos(angle) * spokeInner}
+                    y1={Math.sin(angle) * spokeInner}
+                    x2={Math.cos(angle) * spokeOuter}
+                    y2={Math.sin(angle) * spokeOuter}
+                    class="gear-spoke"
+                  />
+                );
+              })}
+            </g>
+          </g>
+        );
+      })}
+    </svg>
+  ))}
+</div>
+<button
+  class="motion-toggle"
+  aria-label="Pause cog animation"
+  aria-pressed="false"
+  data-motion-toggle
+>
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 16 16"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M4 3h2v10H4zM10 3h2v10h-2z" />
+  </svg>
+  <span>Pause motion</span>
+</button>
+
+<style>
+  .cog-background {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 630px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .gear-train {
+    position: absolute;
+    top: 8px;
+    width: clamp(270px, 29vw, 450px);
+    height: auto;
+  }
+  .gear-train-left {
+    left: -60px;
+  }
+  .gear-train-right {
+    right: -60px;
+    transform: scaleX(-1);
+  }
+  .gear-outline {
+    fill: #ffffff04;
+    stroke: #ffffff38;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .gear-ring {
+    stroke: #ffffff18;
+    stroke-width: 1;
+  }
+  .gear-hub {
+    fill: var(--background);
+    stroke: #ffffff40;
+    stroke-width: 1;
+  }
+  .gear-pin {
+    fill: #ffffff50;
+  }
+  .gear-spoke {
+    stroke: #ffffff25;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .cog-spin {
+    animation: cog-turn var(--cog-duration) linear infinite;
+    animation-direction: var(--cog-direction);
+  }
+  .cog-background[data-paused] .cog-spin {
+    animation-play-state: paused;
+  }
+  .motion-toggle {
+    position: absolute;
+    z-index: 2;
+    top: 22px;
+    right: max(24px, calc((100% - 1200px) / 2));
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: 0;
+    padding: 9px;
+    color: var(--muted-foreground);
+    font-size: 10px;
+  }
+  .motion-toggle:hover {
+    color: var(--foreground);
+  }
+  @keyframes cog-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (max-width: 1100px) {
+    .gear-train-left {
+      left: -100px;
+    }
+    .gear-train-right {
+      right: -100px;
+    }
+    .gear-train {
+      opacity: 0.75;
+    }
+  }
+  @media (max-width: 760px) {
+    .cog-background {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+    }
+    .gear-train {
+      top: calc(50% - 235px);
+      width: 280px;
+      opacity: 0.6;
+    }
+    .gear-train-left {
+      left: -126px;
+    }
+    .gear-train-right {
+      right: -126px;
+    }
+    .motion-toggle {
+      position: fixed;
+      top: 76px;
+      right: 12px;
+      min-width: 32px;
+      min-height: 32px;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--background);
+    }
+    .motion-toggle span {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const background = document.querySelector<HTMLElement>(
+    "[data-cog-background]",
+  );
+  const toggle = document.querySelector<HTMLButtonElement>(
+    "[data-motion-toggle]",
+  );
+  let manuallyPaused = false;
+  let inView = true;
+  function updateMotion() {
+    background?.toggleAttribute(
+      "data-paused",
+      manuallyPaused || !inView || document.hidden,
+    );
+  }
+  toggle?.addEventListener("click", () => {
+    manuallyPaused = !manuallyPaused;
+    toggle.setAttribute("aria-pressed", String(manuallyPaused));
+    toggle.setAttribute(
+      "aria-label",
+      manuallyPaused ? "Resume cog animation" : "Pause cog animation",
+    );
+    const label = toggle.querySelector("span");
+    if (label)
+      label.textContent = manuallyPaused ? "Resume motion" : "Pause motion";
+    const path = toggle.querySelector("path");
+    path?.setAttribute(
+      "d",
+      manuallyPaused ? "M4 2l9 6-9 6z" : "M4 3h2v10H4zM10 3h2v10h-2z",
+    );
+    updateMotion();
+  });
+  if (background)
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      updateMotion();
+    }).observe(background);
+  document.addEventListener("visibilitychange", updateMotion);
+</script>
