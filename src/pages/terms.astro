@@ -1,0 +1,72 @@
+---
+import DetailLayout from "../layouts/DetailLayout.astro";
+const docs = "https://github.com/gentritbiba/cogpit/blob/master/LICENSE";
+const updated = "December 4, 2026";
+---
+
+<DetailLayout
+  title="Terms of use"
+  eyebrow={`Last updated ${updated}`}
+  heading="Terms of use"
+  description="The terms for using Cogpit, its website and its sign-in service."
+  docs={docs}
+>
+  <section class="section">
+    <article class="detail-card">
+      <h3>The software</h3>
+      <p>
+        Cogpit is free, open source software released under the
+        <a href="https://github.com/gentritbiba/cogpit/blob/master/LICENSE"
+          >MIT License</a
+        >. That license governs your use of the code. It is provided "as is",
+        without warranty of any kind.
+      </p>
+    </article>
+
+    <article class="detail-card">
+      <h3>Your accounts and your agents</h3>
+      <p>
+        Cogpit runs agents with your own accounts: your AI providers, and any
+        service you connect, such as Google. Their terms apply to that use. You
+        decide what agents may do, and you are responsible for the actions they
+        take on your computer and in your accounts.
+      </p>
+    </article>
+
+    <article class="detail-card">
+      <h3>The sign-in service</h3>
+      <p>
+        The sign-in service at auth.cogpit.dev is offered free, as is, and may
+        change or stop. Use it only to sign in to your own accounts from
+        Cogpit. Don't use it to reach accounts you are not allowed to use, and
+        don't try to overload or misuse it. We may block use that breaks these
+        terms. You can always use your own sign-in app instead.
+      </p>
+    </article>
+
+    <article class="detail-card">
+      <h3>Liability</h3>
+      <p>
+        To the extent the law allows, we are not liable for any loss or damage
+        arising from your use of Cogpit, this website or the sign-in service.
+      </p>
+    </article>
+
+    <article class="detail-card">
+      <h3>Privacy</h3>
+      <p>
+        How Cogpit handles your data, including data from Google, is described
+        in the <a href="/privacy">privacy policy</a>.
+      </p>
+    </article>
+
+    <article class="detail-card">
+      <h3>Changes and contact</h3>
+      <p>
+        We may update these terms and will change the date above when we do.
+        Questions go to
+        <a href="mailto:gentritbiba@gmail.com">gentritbiba@gmail.com</a>.
+      </p>
+    </article>
+  </section>
+</DetailLayout>

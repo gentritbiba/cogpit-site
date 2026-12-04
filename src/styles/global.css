@@ -809,6 +809,14 @@
   gap: 16px;
   margin-top: 28px;
 }
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.section > .detail-card + .detail-card {
+  margin-top: 16px;
+}
 .detail-card {
   padding: 28px;
   border: 1px solid var(--border);
