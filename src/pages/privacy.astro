@@ -97,9 +97,11 @@ const updated = "December 4, 2026";
       <p>
         To sign in to Google, Cogpit uses a small sign-in service at
         auth.cogpit.dev. After you approve on Google's own page, Google sends
-        your browser there with a one-time code. The service keeps that code
-        for at most ten minutes, until your Cogpit collects it, then exchanges
-        it for your sign-in and hands that straight to your Cogpit. It also
+        your browser there with a one-time code. The service keeps that code,
+        with the sign-in's ID, its PKCE check value and the permissions asked
+        for, for at most ten minutes, until your Cogpit collects it. It then
+        exchanges the code for your sign-in and hands that straight to your
+        Cogpit. It also
         renews your sign-in when it expires. It never stores your sign-in, your
         Google data or your identity, and it does not log tokens. You can use
         your own Google app instead, in Cogpit's settings, and then this
