@@ -2,7 +2,7 @@
 import DetailLayout from "../layouts/DetailLayout.astro";
 const docs =
   "https://github.com/gentritbiba/cogpit/blob/master/docs/connections.md";
-const updated = "December 5, 2026";
+const updated = "December 7, 2026";
 ---
 
 <DetailLayout
@@ -50,36 +50,63 @@ const updated = "December 5, 2026";
         example Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Tasks,
         Contacts, Google Analytics and Search Console, after you sign in to
         them in Cogpit. For each service you choose what an agent may do, such
-        as read only.
+        as read only. This section describes what happens with the data Cogpit
+        receives from Google.
       </p>
       <ul>
         <li>
-          <strong>When it is used:</strong> only when an agent needs it for a
-          task you gave it, in your own session.
+          <strong>What Cogpit accesses:</strong> your name and email address,
+          to show which account is connected. Then, only when an agent needs it
+          for a task you gave it: the emails, labels and drafts in Gmail; your
+          calendars, events and free/busy times; the Drive files, documents,
+          spreadsheets and presentations you ask about or that Cogpit created;
+          your tasks; your contacts and your organization's directory; and
+          Google Analytics and Search Console reports. Cogpit reads this raw
+          data to do the task. It does not build aggregated or anonymized data
+          from it.
         </li>
         <li>
-          <strong>How it is used:</strong> to do that task, for example reading
-          an email you asked about or adding a calendar event you asked for.
-          Services such as Gmail ask you again before sending anything.
+          <strong>How it is used:</strong> only to do what you asked in your
+          own session, for example reading an email you asked about or adding a
+          calendar event you asked for. Services such as Gmail ask you again
+          before sending anything. It is never used for advertising, never sold,
+          and never used to develop, improve or train AI or machine learning
+          models, Cogpit's or anyone else's.
         </li>
         <li>
-          <strong>Where it is kept:</strong> your sign-in is encrypted and
-          stored on your computer. Data an agent reads appears in your
-          conversation, which also stays on your computer.
+          <strong>Who it is shared with:</strong> only the AI provider you chose
+          to run that agent, such as Anthropic for Claude or OpenAI for Codex,
+          under your own account, as part of the task you asked for. Cogpit
+          shares it with no one else, and nobody at Cogpit can read it. Your AI
+          provider must not train its models on it. Business and API accounts
+          with Anthropic and OpenAI do not train on your data. On a personal
+          plan, turn model training off: in Claude, Settings → Privacy → Help
+          improve Claude; in ChatGPT, Settings → Data controls → Improve the
+          model for everyone. Cogpit shows this reminder when you connect
+          Google through its sign-in service.
         </li>
         <li>
-          <strong>Who it is shared with:</strong> only the AI provider running
-          that agent, as part of the task you asked for. We never sell it, never
-          use it for advertising, and never use it to train AI models. Nobody at
-          Cogpit reads it.
+          <strong>How it is protected:</strong> your Google sign-in is
+          encrypted with AES-256-GCM and stored on your computer, in files only
+          your user account can read. Cogpit talks to Google only over HTTPS.
+          The sign-in service never sees your Google data, and keeps no sign-in.
+          Cogpit is open source, so anyone can check how it handles your data.
         </li>
         <li>
-          <strong>Removing access:</strong> disconnect a service in Cogpit's
-          Connections to delete its sign-in from your computer, and revoke
-          Cogpit at
+          <strong>How long it is kept:</strong> your sign-in stays on your
+          computer until you disconnect the service. Data an agent read stays
+          in that session's conversation on your computer until you delete the
+          session. Your AI provider keeps its copy of the conversation under
+          its own terms. Cogpit's own servers keep none of it. The sign-in
+          service deletes everything about a sign-in within ten minutes.
+        </li>
+        <li>
+          <strong>Deleting it:</strong> disconnect a service in Cogpit's
+          Connections to delete its sign-in from your computer, delete a session
+          to delete what its agent read, and revoke Cogpit's access at
           <a href="https://myaccount.google.com/permissions"
             >myaccount.google.com/permissions</a
-          >.
+          >. To have anything else removed, email us at the address below.
         </li>
       </ul>
       <p>
@@ -88,7 +115,9 @@ const updated = "December 5, 2026";
         <a
           href="https://developers.google.com/terms/api-services-user-data-policy"
           >Google API Services User Data Policy</a
-        >, including the Limited Use requirements.
+        >, including the Limited Use requirements. The use of raw or derived
+        user data received from Google Workspace APIs will adhere to the Google
+        User Data Policy, including the Limited Use requirements.
       </p>
     </article>
 
